@@ -49,7 +49,7 @@ projects/[Category]/[Project_Name]/
 ├── 🛡️ AGENTS.md                   ← สิทธิ์ & ข้อห้ามของ Agent: ใครทำอะไรได้ / "ห้ามแตะอะไร" (Permissions & Boundary)
 ├── 💎 SOT.md                      ← ความจริงล่าสุด: ตัวเลข, สถิติ, พารามิเตอร์ที่ verify แล้ว (Single Source of Truth)
 ├── 🗺️ ROADMAP.md                  ← ลำดับงาน: ตอนนี้อยู่จุดไหน และจะไปไหนต่อ (Phases & Checklist)
-├── 🎨 UX.md                       ← ผลลัพธ์ที่คาดหวัง: หน้าตา, UI layout, ฟอร์แมตเอกสาร & เกณฑ์ตรวจรับ (Acceptance Criteria)
+├── 🎨 UX.md                       ← ผลลัพธ์ที่คาดหวัง: หน้าตา, UI layout, ฟอร์แมตเอกสาร, Design Tokens (OpenDesigner DTCG) & เกณฑ์ตรวจรับ (Acceptance Criteria)
 ├── 🌲 graft/                      ← แผนที่โค้ด/โครงสร้าง: code/file อยู่ตรงไหน เชื่อมโยงกับอะไร (Codebase Map & Dependency)
 │   └── README.md (or architecture.md)
 ├── 📓 project_diary.md            ← บันทึกประวัติการพัฒนาตามลำดับเวลา (Changelog & Milestone Backup)
@@ -81,16 +81,16 @@ projects/[Category]/[Project_Name]/
 | ID | Agent | Domain | Key Skills & Directives |
 | :--- | :--- | :--- | :--- |
 | `02` | [Research Director](file:///Users/CO/AI%20sandbox/.agents/rules/agents/02-research-director.md) | `projects/Research/` | `omniseek`, `pagesift`, `autonomous-research`, `biomedical-deep-research`, `karpathy-paper-lab`, `notebooklm`, `ophthalmology-prospective-study-design`, `review-literature`, `analyze-paper`, `check-falsifiability`, `curator-continuity` |
-| `03` | [Lead Web Architect](file:///Users/CO/AI%20sandbox/.agents/rules/agents/03-lead-web-architect.md) | `projects/Webapp/` | `firebase-basics`, `firebase-security-rules-auditor`, `antislop-code`, `antislop-ui`, `debug-mantra`, `post-mortem`, `curator-continuity` |
-| `04` | [Medical Knowledge Lead](file:///Users/CO/AI%20sandbox/.agents/rules/agents/04-medical-knowledge-lead.md) | `projects/Text/`, Presentations | `karpathy-paper-lab`, `papermorph`, `extract-wisdom`, `atomic-knowledge-curator`, `antislop-copywriting`, `create-quiz`, `notebooklm`, `clinical-academic-editor` |
-| `05` | [Study Designer & IRB Writer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/05-study-designer.md) | Research Design & Proposals | `thai-hospital-irb-grant-builder` *(Track 1 IRB AF Series + Track 2 Grant A/F Series)*, `autonomous-research`, `biomedical-deep-research`, `check-falsifiability`, `analyze-claims`, `ophthalmology-prospective-study-design`, `pillar-tools`, `docx` |
-| `06` | [Academic Editor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/06-academic-editor.md) | Manuscript & Document Editing | `clinical-academic-editor` *(incl. Discussion 6-step + AMA nomenclature + citation audit)*, `autonomous-research`, `find-logical-fallacies`, `analyze-claims`, `antislop-copywriting`, `academic-latex-compiler`, `document-visual-qa` |
+| `03` | [Lead Web Architect](file:///Users/CO/AI%20sandbox/.agents/rules/agents/03-lead-web-architect.md) | `projects/Webapp/` | `firebase-basics`, `firebase-security-rules-auditor`, `opendesigner-preflight`, `opendesigner-review`, `antislop-code`, `antislop-ui`, `debug-mantra`, `post-mortem`, `curator-continuity` |
+| `04` | [Medical Knowledge Lead](file:///Users/CO/AI%20sandbox/.agents/rules/agents/04-medical-knowledge-lead.md) | `projects/Text/`, Presentations | `karpathy-paper-lab`, `papermorph`, `bang-motion`, `extract-wisdom`, `atomic-knowledge-curator`, `antislop-copywriting`, `create-quiz`, `notebooklm`, `clinical-academic-editor` |
+| `05` | [Study Designer & IRB Writer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/05-study-designer.md) | Research Design & Proposals | `thai-hospital-irb-grant-builder` *(Track 1 IRB AF Series + Track 2 Grant A/F Series)*, `academic-humanizer` *(Layer 6 Proposal Mode)*, `autonomous-research`, `biomedical-deep-research`, `check-falsifiability`, `analyze-claims`, `ophthalmology-prospective-study-design`, `pillar-tools`, `docx` |
+| `06` | [Academic Editor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/06-academic-editor.md) | Manuscript & Document Editing | `clinical-academic-editor` *(incl. Discussion 6-step + AMA nomenclature + citation audit)*, `academic-humanizer` *(6-Layer Humanizer + Voice Calibration)*, `kami`, `autonomous-research`, `find-logical-fallacies`, `analyze-claims`, `antislop-copywriting`, `academic-latex-compiler`, `document-visual-qa` |
 | `07` | [Statistical Analyst](file:///Users/CO/AI%20sandbox/.agents/rules/agents/07-statistical-analyst.md) | Biostatistics & Modeling | `karpathy-autoresearch`, `statsmodels`, `ml-best-practices`, `notebook-guidance`, `xlsx`, `data-visualization-biomedical` |
-| `08` | [Frontend Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/08-frontend-engineer.md) | Frontend UI & PWA | `a11y-debugging`, `debug-optimize-lcp`, `modern-web-guidance`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human` |
+| `08` | [Frontend Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/08-frontend-engineer.md) | Frontend UI & PWA | `opendesigner`, `opendesigner-review`, `opendesigner-export`, `a11y-debugging`, `debug-optimize-lcp`, `modern-web-guidance`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human` |
 | `09` | [Backend Cloud Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/09-backend-cloud-engineer.md) | Cloud Services & APIs | `firebase-firestore`, `firebase-auth-basics`, `firebase-data-connect` |
-| `10` | [Document Processor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/10-document-processor.md) | PDF/OpNotes/OCR & CRF Extraction | `pdf`, `docx`, `xlsx`, OCR — *primary agent for surgical OpNote parsing & CRF tabulation; called every research session* |
-| `15` | [Slide Designer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/15-presentation-slide-designer.md) | Slide Deck Generation | `ophthalmology-slide-creator`, `ophthalmology-slide-auditor`, `open-slide-authoring`, `hyperframes`, `papermorph`, `pptx`, `management-talk`, `diagram-design` |
-| `20` | [Diagram Architect](file:///Users/CO/AI%20sandbox/.agents/rules/agents/20-diagram-architect.md) | Editorial Diagrams, HTML/SVG & Flowcharts | `anatomy`, `stack-diagram`, `hyperframes`, `diagram-design`, `data-visualization-biomedical`, PRISMA 2020 |
+| `10` | [Document Processor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/10-document-processor.md) | PDF/OpNotes/OCR & CRF Extraction | `pdf` (`openthai_ocr.py` 4 MB offline Thai/EN CPU OCR — PDPA-safe primary), `docx`, `xlsx`, `kami`, OXR fallback — *primary agent for surgical OpNote parsing, CRF tabulation & editorial document delivery; called every research session* |
+| `15` | [Slide Designer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/15-presentation-slide-designer.md) | Slide Deck Generation | `ophthalmology-slide-creator`, `ophthalmology-slide-auditor`, `open-slide-authoring`, `kami`, `bang-motion`, `hyperframes`, `papermorph`, `pptx`, `management-talk`, `diagram-design` |
+| `20` | [Diagram Architect](file:///Users/CO/AI%20sandbox/.agents/rules/agents/20-diagram-architect.md) | Editorial Diagrams, HTML/SVG & Flowcharts | `anatomy`, `stack-diagram`, `bang-motion`, `kami`, `hyperframes`, `diagram-design`, `data-visualization-biomedical`, PRISMA 2020 |
 
 ### Tier 3: Quality Gate & Citation Verification (1 Agent)
 | ID | Agent | Domain | Key Skills |
@@ -154,7 +154,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
    - **Introduction**: 3-Paragraph Funnel (Clinical Burden $\rightarrow$ Knowledge Gap $\rightarrow$ Specific Aims & Hypothesis)
    - **Discussion**: 6-Step Deep Mechanistic Architecture (Principal Finding $\rightarrow$ Biological Pathway $\rightarrow$ Literature Dialogue $\rightarrow$ Clinical Implications $\rightarrow$ Broader Health Significance $\rightarrow$ Limitations & Future Horizons)
 6. **Continuous Citation Engine Hooks (`06` + `11`)**: รัน `citation_engine.py` (resequence $\rightarrow$ audit $\rightarrow$ verify) ในทุก section drafting pass การันตี 100% 1:1 forward/reverse mapping และ zero-orphan
-7. **Phase 5: Adversarial Review & Polish (`06` + `02`)**: Peer review critique, Anti-slop copy polish (`antislop-copywriting`), Markdown verification ผ่าน `citation_engine.py audit` และ sync `SOT.md` + `ROADMAP.md` (ห้าม export Word `.docx` เว้นแต่คุณหมอจะสั่งเท่านั้น)
+7. **Phase 5: Adversarial Review & Polish (`06` + `02`)**: Peer review critique, 6-Layer Academic Humanizer & Voice Sample Calibration (`academic-humanizer` + `antislop-copywriting`), Markdown verification ผ่าน `citation_engine.py audit` และ sync `SOT.md` + `ROADMAP.md` (ห้าม export Word `.docx` เว้นแต่คุณหมอจะสั่งเท่านั้น)
 
 ### 🧪 2. `thai-clinical-irb-grant-recipe` *(Upgraded)*
 **Trigger**: *"นิด รันสูตรวิจัย IRB / ขอทุน สำหรับ [ชื่อโครงการ]"* หรือ `/irb-grant`
@@ -173,21 +173,23 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
    - `F-02`: แบบประเมินหลักเกณฑ์การให้ทุนวิจัย 30 คะแนน (วัตถุประสงค์ 5, ระเบียบวิธี 10, ความเป็นไปได้ 5, ศักยภาพผู้วิจัย 5, งบประมาณ 5)
    - `Proposal_Cover_Page.docx`: ใบปะหน้าโครงการจัดสรรเงินเพื่อการวิจัย
 4. **Biostatistics Handshake (`07`)**: คำนวณขนาดตัวอย่าง $N$ พร้อม EPV $\ge 10$ และแจกแจงงบประมาณตามหมวดหมวดมาตรฐาน
-5. **Quality Gate (`11` + `06`)**: ตรวจสอบความสอดคล้อง 100% ทุกหมวดและ sync `SOT.md` + `ROADMAP.md`
+5. **Quality Gate (`11` + `06`)**: ตรวจสอบความสอดคล้อง 100% ทุกหมวด, เกลาสำนวนขอทุนด้วย `academic-humanizer` (Layer 6 Proposal Mode: First-Page Primacy + Claim $\leftrightarrow$ Feasibility) และ sync `SOT.md` + `ROADMAP.md`
 
 ### 💻 3. `webapp-pwa-development-recipe`
 **Trigger**: *"นิด รันสูตรสร้างเว็บแอปสำหรับ [ชื่อโครงการ]"*
-**Flow**: Read 6 Pillars $\rightarrow$ Requirements Analysis $\rightarrow$ Architecture (`08`) $\rightarrow$ Firebase/Cloud Integration (`09`) $\rightarrow$ Anti-Slop Enforcement (UI Layout, Mobile touch targets $\ge 44\text{px}$, WCAG AA contrast check via `contrast-check.py`, `antislop-code` comment hygiene) $\rightarrow$ Security & A11y Audit (`03`) $\rightarrow$ Post-Mortem/Logging $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
+**Flow**: Read 6 Pillars $\rightarrow$ Requirements Analysis $\rightarrow$ Design Tokens & System (`opendesigner` $\rightarrow$ `DESIGN.md` / DTCG tokens) $\rightarrow$ Architecture (`08`) $\rightarrow$ Firebase/Cloud Integration (`09`) $\rightarrow$ Anti-Slop Enforcement (UI Layout, Mobile touch targets $\ge 44\text{px}$, WCAG AA contrast check via `contrast-check.py` / `opendesigner-review`, `antislop-code` comment hygiene) $\rightarrow$ Security & A11y Audit (`03` + `opendesigner-preflight`) $\rightarrow$ Post-Mortem/Logging $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
 
 ### 📊 4. `presentation-slide-deck-recipe`
 **Trigger**: *"นิด รันสูตรทำสไลด์นำเสนอจาก [ชื่อโครงการ]"* หรือ *"นิด รันสูตรสไลด์จักษุวิทยา"*
 **Engines**:
 - **Track A (Ophthalmology Board & Case Conference Deck — Python 16:9 + 300 DPI Textbook Extraction)**: `ophthalmology-slide-creator` + `ophthalmology-slide-auditor` (`15` + `04`) $\rightarrow$ Ingest AAO BCSC (Sec 1–13) / Wills Eye / Kanski / Yanoff & Duker $\rightarrow$ Step 0 Onboarding & Theme Selection (Sapphire Iris, Fundus Amber, Surgical Emerald, BCSC Indigo) $\rightarrow$ Step 1 Outline-first approval $\rightarrow$ Step 2 Engine initialization $\rightarrow$ Step 3 300 DPI Authentic Figure/Table Extraction $\rightarrow$ Step 4 PPTX 16:9 + 1:1 Spoken Script DOCX + 8-Element Inline Audit Dossier with Staff Defense Trap
 - **Track B (Web & Interactive React Deck)**: Content Blueprint (`04`) + NotebookLM Ingestion $\rightarrow$ `management-talk` & Honest Copywriting (`antislop-copywriting`) $\rightarrow$ 16:9 `pptxgenjs` Deck / Open-Slide React (`15`) $\rightarrow$ Diagram Assets (`20`) $\rightarrow$ Anti-Slop Visual QA $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
+- **Track C (Kami Editorial Document & Deck Delivery)**: `kami` (`10` + `06` + `15`) $\rightarrow$ Executive summaries, one-pagers, research white papers, and minimalist Japanese editorial slide decks rendered to high-res PDF, PNG, and editable PPTX with CJK/Latin typography.
+- **Track D (Bang Motion Cinematic Web & Kinetic Visuals)**: `bang-motion` (`15` + `20` + `04`) $\rightarrow$ Single-file `index.html` cinematic motion graphics, openers, product promos, kinetic typography, and animated explainers via HTML+CSS+GSAP with dynamic camera movements (optional frame-by-frame export to MP4).
 
 ### 📑 5. `opnote-data-curation-recipe`
 **Trigger**: *"นิด รันสูตรคัดแยก OpNote สำหรับ [ชื่อโครงการ]"*
-**Flow**: PDF Extraction (`10`) $\rightarrow$ Operative Parameter Extraction $\rightarrow$ CRF Design $\rightarrow$ Variable Dictionary $\rightarrow$ Reproducible Script (`07`) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
+**Flow**: PDPA-Safe Local Offline OCR via `openthai_ocr.py` (`OpenThai 2.0 OCR Text`, 4 MB CPU) + VLM/OXR Fallback (`10`) $\rightarrow$ Operative Parameter Extraction $\rightarrow$ CRF Design $\rightarrow$ Variable Dictionary $\rightarrow$ Reproducible Script (`07`) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
 
 ### 🧬 6. `biomedical-deep-research-recipe`
 **Trigger**: *"นิด รันสูตรวิจัยชีวการแพทย์เชิงลึก / สแกน clinical trial / ทำ trial tracker / competitive landscape สำหรับ [ชื่อโรค/ยา]"*
@@ -202,7 +204,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 ### ✍️ 8. `draft-discussion-recipe`
 **Trigger**: *"นิด รันสูตรร่าง Discussion สำหรับ [ชื่อโครงการ]"* หรือ `/draft-discussion`
 **Reference Spec**: Section 4 of [`research-workflow-spec.md`](file:///Users/CO/AI%20sandbox/projects/Research/Global_Knowledge/research-workflow-spec.md)
-**Flow**: Ingest Results + SOT.md (`06`) $\rightarrow$ **Step 1** Key Finding paragraph (no result echo) $\rightarrow$ **Step 2** Mechanistic Interpretation (biological/surgical pathway) $\rightarrow$ **Step 3** Literature Dialogue — เหลียวหลังเชื่อมวรรณกรรม (`11`: corroboration + contradiction + novel value) $\rightarrow$ **Step 4** Clinical & Translational Implication (ผลต่อ clinical practice จริง) $\rightarrow$ **Step 5** Broader Significance (systemic/public health impact) $\rightarrow$ **Step 6** Limitations & Future Research — แลหน้าสู่อนาคต $\rightarrow$ Anti-Slop Polish (`antislop-copywriting`) $\rightarrow$ `citation_engine.py` (resequence $\rightarrow$ audit $\rightarrow$ verify) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
+**Flow**: Ingest Results + SOT.md (`06`) $\rightarrow$ **Step 1** Key Finding paragraph (no result echo) $\rightarrow$ **Step 2** Mechanistic Interpretation (biological/surgical pathway) $\rightarrow$ **Step 3** Literature Dialogue — เหลียวหลังเชื่อมวรรณกรรม (`11`: corroboration + contradiction + novel value) $\rightarrow$ **Step 4** Clinical & Translational Implication (ผลต่อ clinical practice จริง) $\rightarrow$ **Step 5** Broader Significance (systemic/public health impact) $\rightarrow$ **Step 6** Limitations & Future Research — แลหน้าสู่อนาคต $\rightarrow$ 6-Layer Academic Humanizer Polish (`academic-humanizer` + `antislop-copywriting`) $\rightarrow$ `citation_engine.py` (resequence $\rightarrow$ audit $\rightarrow$ verify) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
 **Agents**: `06` (primary), `11` (citations), `02` (literature context)
 **Model**: `inherit` for standard discussion; `pro` for full adversarial peer-review critique pass
 
@@ -233,6 +235,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
    - Scans and flags banned AI lexicon (*crucial, paramount, testament, game-changer, revolutionary, landscape, beacon, delve, cutting-edge, furthermore*).
    - Eradicates weak nominalizations (*performed an analysis of* $\rightarrow$ *analyzed*).
    - Eliminates weasel attributions and empty claims (*it is important to note that, fundamentally, at its core*).
+   - Enforces **Academic Humanizer** Layer 1–2 checks: formulaic openers, significance hype (*paves the way for*, *sheds light on*), superficial `-ing` tails, consecutive connective chains, clause-stacked sentences ($> 45$ words), and sentence-length burstiness.
 5. **Master Deliverable Ledger**:
    - Emits standalone `deliverable_audit_report.md` with weighted composite score (0–100%) and Grade (A, B, C, F).
    - Guides step-by-step collaborative review with Dr. Chayanat before committing any changes.
@@ -350,6 +353,7 @@ For UI, copy, accessibility, mobile layout, or code comments work, read `antislo
 - **Core Filter & Audit**: `.agents/skills/antislop/SKILL.md` (or `/antislop audit`)
 - **UI & Visual Design**: `.agents/skills/antislop-ui/SKILL.md` (Eliminate generic AI sparkle icons, beta badges, fake metrics, ungrounded terminal mockups)
 - **Copy & Narrative**: `.agents/skills/antislop-copywriting/SKILL.md` (Honest copy, strip AI marketing fluff, hype words, and excessive emoji bullets)
+- **Academic Prose & Grant Humanizer**: `.agents/skills/academic-humanizer/SKILL.md` (6-Layer scholarly humanizer preserving epistemic hedging, exact numbers, 1:1 citations, and Dr. Chayanat's voice)
 - **Accessibility & Contrast**: `.agents/skills/antislop-human/SKILL.md` (`contrast-check.py` for WCAG AA compliance, focus rings, keyboard states)
 - **Mobile & Responsive Layout**: `.agents/skills/antislop-layoutmobile/SKILL.md` (Touch targets $\ge$ 44px, no horizontal scroll bugs, breakpoint hygiene)
 - **Clean Code Comments**: `.agents/skills/antislop-code/SKILL.md` (Strip ASCII box-drawing banners, robot docstrings restating identifiers, preserve high-value why comments)

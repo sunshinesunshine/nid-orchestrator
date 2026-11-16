@@ -1,0 +1,38 @@
+{
+  "type": "one-pager",
+  "lang": "en",
+  "brief": {
+    "audience": "Clinical researchers, engineering collaborators, and executive stakeholders",
+    "job": "Deliver an executive summary of the Nid autonomous orchestrator and 6-pillar standard",
+    "template": "one-pager-en",
+    "formats": ["html", "pdf", "png"],
+    "page_target": 1,
+    "narrative": "Architecture, metrics, precision gates, multi-engine delivery, and roadmap",
+    "required_facts": ["12 specialized agents", "6-pillar architecture", "8 recipe workflows", "100% citation grounding"],
+    "required_assets": [],
+    "acceptance_checks": ["exactly one page", "zero overflow", "all metrics verified"],
+    "preserve": [],
+    "explicit_deviations": []
+  },
+  "content": {
+    "title": "Nid Autonomous Orchestrator",
+    "subtitle": "Single Source of Truth Coordination, 6-Pillar Discipline, and Multi-Agent Delivery",
+    "metrics": [
+      { "value": "12", "label": "Specialized Agents" },
+      { "value": "6", "label": "Core Project Pillars" },
+      { "value": "8", "label": "Standardized Recipes" },
+      { "value": "100%", "label": "Citation Grounding" }
+    ],
+    "argument": [
+      "Nid transforms generative AI pair-programming into a deterministic, 6-pillar engineering workflow. By binding agent tasks to verified Single Source of Truth parameters and automated citation reality checks, the workspace eliminates hallucination while orchestrating 12 specialized agents across clinical research, web apps, and publication design."
+    ],
+    "evidence": [
+      "12-Agent 3-Tier Hierarchy: Strict routing partitions research director, biostatistician, IRB writer, academic editor, and visual architects.",
+      "6-Pillar Sub-Project Protocol: Every project enforces PROJECT, AGENTS, SOT, ROADMAP, UX, and graft to eliminate failure modes.",
+      "Automated 2-Pass Citation Engine: Cross-checks statements against live PubMed/CrossRef databases with 1:1 forward/reverse mapping.",
+      "Multi-Engine Output Architecture: Ships authentic AAO BCSC 300 DPI PPTX decks, React Open-Slide canvas, Kami editorial PDFs, and Bang Motion GSAP web animations."
+    ],
+    "next_step": "Scale prospective clinical trial workflows and deploy interactive web apps across regional medical registries.",
+    "contact": "Dr. Chayanat Ouijalern, MD (License #63947) · sunshinesunshine.github.io/nid-orchestrator"
+  }
+}

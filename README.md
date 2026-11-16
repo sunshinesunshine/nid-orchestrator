@@ -1,7 +1,7 @@
 # 🏛️ Nid (นิด / @nid) — Master Orchestrator & Multi-Agent Mesh
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.0.0-orange.svg)](VERSION)
+[![Version](https://img.shields.io/badge/Version-1.1.0-orange.svg)](VERSION)
 [![GitHub Pages](https://img.shields.io/badge/Live_Diagram-GitHub_Pages-2563eb.svg)](https://sunshinesunshine.github.io/nid-orchestrator/)
 
 > **Tier 1 Chief Workspace Orchestrator & Smart Multi-Agent Router** for the Central AI Sandbox (`/Users/CO/AI sandbox`), leading clinical research (Ophthalmology & Glaucoma), full-stack web applications, presentations, and knowledge distillation.
@@ -40,12 +40,12 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
   ├── 02 Research Director           (Clinical research, literature scoping, study leadership)
   ├── 03 Lead Web Architect          (Full-stack architecture, Firebase, security audit)
   ├── 04 Medical Knowledge Lead      (Knowledge extraction, board review, educational labs)
-  ├── 05 Study Designer & IRB Writer (Track 1 IRB AF Series + Track 2 Grant A/F Series)
-  ├── 06 Academic Editor             (AMA style, 6-Step deep mechanistic discussion, peer review)
+  ├── 05 Study Designer & IRB Writer (Track 1 IRB AF Series + Track 2 Grant A/F Series + Humanizer Layer 6)
+  ├── 06 Academic Editor             (AMA style, 6-Step discussion, 6-Layer Academic Humanizer, peer review)
   ├── 07 Statistical Analyst         (Biostatistics, EPV >= 10 proofs, statsmodels, ML)
   ├── 08 Frontend Engineer           (Mobile-responsive UI, WCAG AA a11y, touch >= 44px)
   ├── 09 Backend Cloud Engineer      (Firebase Firestore, Auth, Data Connect SQL)
-  ├── 10 Document Processor          (Surgical OpNote parsing, PDF/OCR, CRF tabulation)
+  ├── 10 Document Processor          (OpenThai 2.0 Offline CPU OCR, surgical OpNote parsing, CRF tabulation)
   ├── 15 Slide Designer              (Ophthalmology BCSC 300 DPI PPTX + Open-Slide React)
   └── 20 Diagram Architect           (Editorial SVG diagrams, PRISMA 2020, flowcharts)
 
@@ -77,7 +77,7 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
 2. **`thai-clinical-irb-grant-recipe`:** Dual-track hospital IRB submission (AF series) and 30-pt research grant package (A/F series).
 3. **`webapp-pwa-development-recipe`:** Clean WebApp & PWA engineering with Firebase backend, WCAG AA compliance, and mobile touch hygiene.
 4. **`presentation-slide-deck-recipe`:** Track A (Ophthalmology BCSC 16:9 + 300 DPI Figures) or Track B (Open-Slide React).
-5. **`opnote-data-curation-recipe`:** Operative note PDF extraction to CRF and variable dictionary.
+5. **`opnote-data-curation-recipe`:** PDPA-safe local offline OCR (`OpenThai 2.0 OCR Text`, 4 MB CPU, 0.39 s/page) + VLM fallback for operative note PDF extraction to CRF and variable dictionary.
 6. **`biomedical-deep-research-recipe`:** Clinical trial tracking, competitive landscape, and 12-month calendar.
 7. **`karpathy-paper-lab-recipe`:** Deep paper synthesis into core mental models, toy math, and 5-question active recall quizzes.
 8. **`draft-discussion-recipe`:** 6-step deep mechanistic discussion architecture (Principal Finding $\rightarrow$ Biological Pathway $\rightarrow$ Literature Dialogue $\rightarrow$ Clinical Implication $\rightarrow$ Health Significance $\rightarrow$ Limitations & Horizons).
@@ -92,7 +92,7 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
   - **Pillar 1:** Citation & Claim Grounding (2-Pass PubMed/CrossRef + local PDF verification).
   - **Pillar 2:** Statistical & SOT Triangulation (enforcing Peduzzi rule $\text{EPV} \ge 10$).
   - **Pillar 3:** LaTeX & Layout Invariance (KaTeX formula validation & SHA-256 byte proof).
-  - **Pillar 4:** Anti-Slop & Epistemic Rigor (stripping generic AI buzzwords and empty qualifiers).
+  - **Pillar 4:** Anti-Slop & 6-Layer Academic Humanizer (formulaic opener/hype/-ing tail detection, sentence burstiness, Layer 3 epistemic hedging preservation, and Voice Sample Calibration).
 
 ---
 

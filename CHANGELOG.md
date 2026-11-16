@@ -2,6 +2,10 @@
 
 All notable changes to **Nid (นิด / @nid) Orchestrator** will be documented in this file.
 
+## [1.1.0] - 2026-11-16
+- feat: integrate OpenThai 2.0 Offline OCR (Phase 1) and 6-Layer Academic Humanizer (Phase 2)
+
+
 ## [1.0.1] - 2026-11-09
 - integrate GitHub Orchestrator Sync & Auto-Update Protocol into AGENTS.md §8
 

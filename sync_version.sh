@@ -11,7 +11,7 @@ WORKSPACE_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 SOURCE_AGENTS="${WORKSPACE_ROOT}/AGENTS.md"
 TARGET_AGENTS="${SCRIPT_DIR}/AGENTS.md"
-SOURCE_DIAGRAM="${WORKSPACE_ROOT}/.gemini/antigravity/brain/bbc29a3e-c2a5-4a85-8338-0e14598083eb/nid_master_workflow.html"
+SOURCE_DIAGRAM="${HOME}/.gemini/antigravity/brain/bbc29a3e-c2a5-4a85-8338-0e14598083eb/nid_master_workflow.html"
 TARGET_INDEX="${SCRIPT_DIR}/index.html"
 VERSION_FILE="${SCRIPT_DIR}/VERSION"
 CHANGELOG_FILE="${SCRIPT_DIR}/CHANGELOG.md"
