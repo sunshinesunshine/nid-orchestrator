@@ -2,6 +2,10 @@
 
 All notable changes to **Nid (นิด / @nid) Orchestrator** will be documented in this file.
 
+## [1.3.0] - 2026-11-26
+- feat: upgrade OpenThai 2.1 OCR, integrate LATTE WordSeg Lite, add Continuous Reflection Engine (Recipe #9), and promote P1-P3
+
+
 ## [1.2.0] - 2026-11-16
 - feat: upgrade End-to-End Clinical Research Pipeline to v3.0 (Phase -1 Ideation/Novelty, Causal DAG, Phase 2.5 Data Harvest/GEE, Phase 6 Rebuttal Engine)
 

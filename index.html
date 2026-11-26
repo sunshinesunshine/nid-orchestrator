@@ -354,9 +354,9 @@
         <ul>
           <li><strong>0. Context Budget Check:</strong> แนะนำ <span class="tag">/compact</span> เมื่อบทสนทนา &gt; 15 steps</li>
           <li><strong>1. Short Chat Prompt:</strong> รับคำสั่งสั้นกระชับจากคุณหมอ</li>
-          <li><strong>2. Auto Pre-Read:</strong> เอเจนต์อ่าน 6 เสาหลักเองก่อนลงมือทันที</li>
+          <li><strong>2. Auto Pre-Read:</strong> เอเจนต์อ่าน 6 เสาหลัก + Hot Lessons (&le;120 บรรทัด) &amp; ตรวจรอบ 7 วัน ก่อนลงมือทันที</li>
           <li><strong>3. Locked-Scope Execution:</strong> ทำงานจำเพาะตามขอบเขตและสิทธิ์</li>
-          <li><strong>4. Pre-Close Sync:</strong> ตรวจ 3 จุด (SOT Delta, ROADMAP Tick, Diary Append)</li>
+          <li><strong>4. Pre-Close Sync:</strong> ตรวจ 4 จุด (SOT Delta, ROADMAP Tick, Diary Append, HANDOFF.md)</li>
           <li><strong>5. Immediate File Commit:</strong> ข้อตกลงใหม่ย้ายลงไฟล์ทันที</li>
           <li><strong>6. Clean Context Handoff:</strong> จบรอบ แชทใหม่ทำงานต่อจากไฟล์ได้ 100%</li>
         </ul>
@@ -367,10 +367,10 @@
         <p>มาตรฐานความแม่นยำทางวิชาการและการแพทย์สูงสุด:</p>
         <ul>
           <li><strong>Zero Hallucination:</strong> ห้ามกุ DOI, PMID, Sample size ($N$), ค่า $p$, OR, HR</li>
-          <li><strong>PDPA Offline OCR:</strong> <span class="tag">OpenThai 2.0 OCR</span> (4 MB CPU, 0.39 s/page)</li>
+          <li><strong>PDPA Offline OCR &amp; NLP:</strong> <span class="tag">OpenThai 2.1 OCR</span> (v2.1.4) + <span class="tag">LATTE WordSeg Lite</span> (Offline CPU)</li>
           <li><strong>Unified /audit (4 Pillars):</strong> 2-pass citation, สถิติเทียบ SOT, SHA-256 Invariance, <span class="tag">Academic Humanizer</span> (6-Layer)</li>
           <li><strong>Token Triad:</strong> RTK (กรอง Terminal) &rarr; Ponytail (โค้ดกระชับ) &rarr; Caveman (สรุปเนื้อแน่น)</li>
-          <li><strong>Anti-Slop Filter:</strong> กำจัดคำโฆษณา AI, ไอคอนลอย, และคอมเมนต์ขยะ</li>
+          <li><strong>Anti-Slop Filter:</strong> กำจัดคำโฆษณา AI, ไอคอนลอย, และคอมเมนต์ขยะ + Smart Redesign</li>
         </ul>
       </div>
     </div>

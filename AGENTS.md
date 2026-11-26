@@ -88,7 +88,7 @@ projects/[Category]/[Project_Name]/
 | `07` | [Statistical Analyst](file:///Users/CO/AI%20sandbox/.agents/rules/agents/07-statistical-analyst.md) | Biostatistics & Modeling | `karpathy-autoresearch`, `statsmodels` *(incl. Bilateral Eye GEE/LMM & ANCOVA Sensitivity)*, `reproducibility-checklist`, `ml-best-practices`, `notebook-guidance`, `xlsx`, `data-visualization-biomedical` |
 | `08` | [Frontend Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/08-frontend-engineer.md) | Frontend UI & PWA | `opendesigner`, `opendesigner-review`, `opendesigner-export`, `a11y-debugging`, `debug-optimize-lcp`, `modern-web-guidance`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human` |
 | `09` | [Backend Cloud Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/09-backend-cloud-engineer.md) | Cloud Services & APIs | `firebase-firestore`, `firebase-auth-basics`, `firebase-data-connect` |
-| `10` | [Document Processor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/10-document-processor.md) | PDF/OpNotes/OCR & CRF Extraction | `pdf` (`openthai_ocr.py` 4 MB offline Thai/EN CPU OCR — PDPA-safe primary), `docx`, `xlsx`, `kami`, OXR fallback — *primary agent for surgical OpNote parsing, CRF tabulation & editorial document delivery; called every research session* |
+| `10` | [Document Processor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/10-document-processor.md) | PDF/OpNotes/OCR & CRF Extraction | `pdf` (`openthai_ocr.py` ~6.6 MB OpenThai 2.1 v2.1.4 offline Thai/EN CPU OCR — PDPA-safe primary), `docx`, `xlsx`, `kami`, OXR fallback — *primary agent for surgical OpNote parsing, CRF tabulation & editorial document delivery; called every research session* |
 | `15` | [Slide Designer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/15-presentation-slide-designer.md) | Slide Deck Generation | `ophthalmology-slide-creator`, `ophthalmology-slide-auditor`, `open-slide-authoring`, `kami`, `bang-motion`, `hyperframes`, `papermorph`, `pptx`, `management-talk`, `diagram-design` |
 | `20` | [Diagram Architect](file:///Users/CO/AI%20sandbox/.agents/rules/agents/20-diagram-architect.md) | Editorial Diagrams, HTML/SVG & Flowcharts | `anatomy`, `stack-diagram`, `bang-motion`, `kami`, `hyperframes`, `diagram-design`, `data-visualization-biomedical`, PRISMA 2020 |
 
@@ -132,7 +132,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 
 0. **ตรวจ Context Budget ก่อนรับงาน (Context Budget Check)**: เมื่อ Session มีขั้นตอนมากกว่า 15 steps หรือมีไฟล์ใหญ่หลายชิ้นถูกอ่านในรอบเดียว นิดจะแนะนำคุณหมอให้รัน `/compact` เพื่อบีบอัดประวัติแชทก่อนเริ่มงานใหม่ เพื่อป้องกัน Context Window Overflow
 1. **สั่งในแชทสั้น ๆ (Short Chat Prompts)**: เช่น *"ทำ phase 2 ตาม ROADMAP"* ไม่ต้องเล่าบริบทซ้ำ เพราะบริบททั้งหมดอยู่ในไฟล์แล้ว
-2. **AI อ่าน 6 ส่วนเองก่อนเริ่มทุกงาน (Auto Pre-Read)**: นิด และ Subagents จะอ่าน `PROJECT.md`, `AGENTS.md`, `SOT.md`, `ROADMAP.md`, `UX.md`, และ `graft/` ทันทีที่รับคำสั่ง
+2. **AI อ่าน 6 ส่วน + Hot Lessons เองก่อนเริ่มทุกงาน (Auto Pre-Read)**: นิด และ Subagents จะอ่าน `PROJECT.md`, `AGENTS.md`, `SOT.md`, `ROADMAP.md`, `UX.md`, `graft/` และ [`knowledge/shared-context/lessons_learned.md`](file:///Users/CO/AI%20sandbox/knowledge/shared-context/lessons_learned.md) ($\le 120$ บรรทัด) ทันทีที่รับคำสั่ง — พร้อมตรวจ `last_weekly_distillation` หากเกิน 7 วัน ให้ทักถามคุณหมอเพื่อรันสรุปรายสัปดาห์ทันที
 3. **ลงมือทำตาม Scope & Permissions ที่ล็อกไว้ (Locked-Scope Execution)**: ทำงานเฉพาะในขอบเขตของ `PROJECT.md` และไม่แตะต้องไฟล์ที่ `AGENTS.md` ห้ามแตะ
 4. **จบงาน อัปเดต `SOT.md` + `ROADMAP.md` ก่อนปิดทุกครั้ง (Pre-Close Sync)**: บันทึกความจริงล่าสุด และติ๊กความคืบหน้าของงานใน Roadmap ก่อนส่งมอบ
 5. **ข้อตกลงใหม่ที่คุยกันในแชท ย้ายลงไฟล์ทันที (Immediate File Commit)**: สถิติใหม่, PICO ที่ปรับแก้, หรือเงื่อนไขที่ตกลงกันในแชท ต้องเขียนลง `SOT.md` หรือ `PROJECT.md` ทันที
@@ -140,7 +140,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 
 ---
 
-## §6. Recipe Workflows (8 Pre-Packaged Pipelines)
+## §6. Recipe Workflows (9 Pre-Packaged Pipelines)
 
 ### 📚 1. `autonomous-paper-drafting-recipe` *(Upgraded End-to-End v3.0 Pipeline: Phase -1 to Phase 6)*
 **Trigger**: *"นิด รันสูตรเขียนเปเปอร์วิจัย / ร่างบทความวิชาการ สำหรับ [ชื่อโครงการ]"*
@@ -150,7 +150,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 2. **Phase 0: Brief & Scaffolding (`02` + `05`)**: บันทึก `brief.json` (Target venue, word budget, citation style), ล็อก PICO + MDE ใน `SOT.md` และสร้าง 6 Pillars
 3. **Phase 1: Thematic Literature Review & Co-Citation Lineage (`11` + `02`)**: สร้างกราฟต้นตอวรรณกรรม (`citation-graph-visualizer` + `asreview-screening`), รัน 4 Core Themes (Burden $\rightarrow$ Mechanism $\rightarrow$ Standard of Care $\rightarrow$ Conflicting Trials & Gap), สกัดลง Sadikan 6D Extraction Table และสแกน PDF Library ผ่าน `citation_engine.py scan-library`
 4. **Phase 2: Methods, Causal DAG & Dual-Track IRB/Grant (`05` + `07` + `20`)**: วาด **Causal DAG** (`diagram-design` แยก Confounder / Mediator / Collider ก่อนล็อกตัวแปร CRF), วางโครงสร้าง EQUATOR (STROBE/CONSORT/STARD/SPIRIT), พิสูจน์ Sample Size ($\text{EPV} \ge 10$), และร่างชุด IRB (`AF_01–07`) + ทุน รพ. 30 คะแนน (`F-02`)
-5. **Phase 2.5: PDPA-Safe Data Harvesting, Cleaning & STROBE Flow (`10` + `07` + `20`)**: สกัดข้อมูล OpNote แบบออฟไลน์ด้วย `openthai_ocr.py` (4 MB CPU) ลง eCRF (`xlsx`), ตรวจ Outliers/Missingness (MCAR vs MAR), และสร้างแผนภาพคัดกรองผู้ป่วย STROBE/CONSORT SVG (`diagram-design`)
+5. **Phase 2.5: PDPA-Safe Data Harvesting, Cleaning & STROBE Flow (`10` + `07` + `20`)**: สกัดข้อมูล OpNote แบบออฟไลน์ด้วย `openthai_ocr.py` (OpenThai 2.1 v2.1.4, ~6.6 MB CPU) ลง eCRF (`xlsx`), ตรวจ Outliers/Missingness (MCAR vs MAR), และสร้างแผนภาพคัดกรองผู้ป่วย STROBE/CONSORT SVG (`diagram-design`)
 6. **Phase 3: Pure Objective Results, Bilateral GEE/LMM & Sensitivity Suite (`07` + `10`)**: จัดทำ Demographic Table 1, Endpoints Table 2, Figures และ Safety Table 3 (ห้ามมี Discussion ปน 100%), บังคับใช้ **GEE / Linear Mixed-Effects (LMM)** กรณีเก็บข้อมูล 2 ตาในคนเดียวกัน, รัน Sensitivity Suite (ANCOVA ปรับค่า Baseline, Fine-Gray Competing Risks) และล็อก `reproducibility-checklist`
 7. **Phase 4: Manuscript Section Drafting (`06` + `11`)**:
    - **Introduction**: 3-Paragraph Funnel (Clinical Burden $\rightarrow$ Knowledge Gap $\rightarrow$ Specific Aims & Hypothesis)
@@ -189,10 +189,11 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 - **Track B (Web & Interactive React Deck)**: Content Blueprint (`04`) + NotebookLM Ingestion $\rightarrow$ `management-talk` & Honest Copywriting (`antislop-copywriting`) $\rightarrow$ 16:9 `pptxgenjs` Deck / Open-Slide React (`15`) $\rightarrow$ Diagram Assets (`20`) $\rightarrow$ Anti-Slop Visual QA $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
 - **Track C (Kami Editorial Document & Deck Delivery)**: `kami` (`10` + `06` + `15`) $\rightarrow$ Executive summaries, one-pagers, research white papers, and minimalist Japanese editorial slide decks rendered to high-res PDF, PNG, and editable PPTX with CJK/Latin typography.
 - **Track D (Bang Motion Cinematic Web & Kinetic Visuals)**: `bang-motion` (`15` + `20` + `04`) $\rightarrow$ Single-file `index.html` cinematic motion graphics, openers, product promos, kinetic typography, and animated explainers via HTML+CSS+GSAP with dynamic camera movements (optional frame-by-frame export to MP4).
+- **On-Demand Offline Video Editor (Ask First — Not Installed)**: สำหรับงานตัดต่อวิดีโอผ่าตัดตา (microscope footage), Motion Tracking, Speed Ramp, Background Removal หรือใส่ซับไทย/อังกฤษออฟไลน์ด้วย `Whisper.cpp` แบบ PDPA-safe ให้ถามคุณหมอก่อนว่าต้องการดาวน์โหลด **AbsentMotion** (`github.com/Comett1225/AbsentMotion`, GPL-3.0, macOS arm64) มาใช้หรือไม่
 
 ### 📑 5. `opnote-data-curation-recipe`
 **Trigger**: *"นิด รันสูตรคัดแยก OpNote สำหรับ [ชื่อโครงการ]"*
-**Flow**: PDPA-Safe Local Offline OCR via `openthai_ocr.py` (`OpenThai 2.0 OCR Text`, 4 MB CPU) + VLM/OXR Fallback (`10`) $\rightarrow$ Operative Parameter Extraction $\rightarrow$ CRF Design $\rightarrow$ Variable Dictionary $\rightarrow$ Reproducible Script (`07`) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
+**Flow**: PDPA-Safe Local Offline OCR via `openthai_ocr.py` (`OpenThai 2.1 OCR Text`, v2.1.4, ~6.6 MB CPU) + VLM/OXR Fallback (`10`) $\rightarrow$ Operative Parameter Extraction $\rightarrow$ CRF Design $\rightarrow$ Variable Dictionary $\rightarrow$ Reproducible Script (`07`) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
 
 ### 🧬 6. `biomedical-deep-research-recipe`
 **Trigger**: *"นิด รันสูตรวิจัยชีวการแพทย์เชิงลึก / สแกน clinical trial / ทำ trial tracker / competitive landscape สำหรับ [ชื่อโรค/ยา]"*
@@ -211,14 +212,20 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 **Agents**: `06` (primary), `11` (citations), `02` (literature context)
 **Model**: `inherit` for standard discussion; `pro` for full adversarial peer-review critique pass
 
+### 🔁 9. `continuous-reflection-recipe`
+**Trigger**: *"นิด ถอดบทเรียน"* หรือ `/reflect` หรือเมื่อ `last_weekly_distillation` ใน `lessons_learned.md` เกิน 7 วัน
+**Reference Skill**: [`diary-reflector`](file:///Users/CO/AI%20sandbox/.agents/skills/diary-reflector/SKILL.md) (`reflect_diaries.py`) + [`academic-research-memory`](file:///Users/CO/AI%20sandbox/.agents/skills/academic-research-memory/SKILL.md)
+**Flow**: Read `knowledge/diary/` + `project_diary.md` $\rightarrow$ Idempotent ingest into Cold SQLite DB (`research_memory.db` w/ LATTE Thai tokenization) $\rightarrow$ Extract 4 categories (Winning Patterns, Traps & Dead Ends, Investigator Preferences, Clinical Facts) $\rightarrow$ **Tier 1 Auto-Write** into Hot Layer [`lessons_learned.md`](file:///Users/CO/AI%20sandbox/knowledge/shared-context/lessons_learned.md) ($\le 120$ lines, prune stale items weekly) & `knowledge/wiki/` $\rightarrow$ **Tier 2 HITL Promotion** propose Diff to `AGENTS.md` / `SKILL.md` / `user_profile.md` for explicit approval before applying.
+
 ---
 
 ### 🛡️ Pre-Flight Gate on Phase-Close & Unified `/audit` System
 เมื่อรันคำสั่ง `/audit` หรือเมื่อกำลังจะปิด Phase ใด ๆ ใน `ROADMAP.md` กำหนดให้รันการตรวจสอบผ่าน [`deliverable_auditor.py`](file:///Users/CO/AI%20sandbox/.agents/skills/clinical-academic-editor/scripts/deliverable_auditor.py):
 
 ```bash
-/usr/bin/python3 .agents/skills/clinical-academic-editor/scripts/deliverable_auditor.py path/to/document.md
+/opt/homebrew/bin/python3 .agents/skills/clinical-academic-editor/scripts/deliverable_auditor.py path/to/document.md
 ```
+*(ใช้ `/opt/homebrew/bin/python3` เพื่อเปิดใช้งานตัวตัดคำไทยออฟไลน์ `OpenThai 2.0 LATTE WordSeg Lite`; สามารถรันด้วย `/usr/bin/python3` ได้เช่นกันโดยจะ fallback อัตโนมัติ)*
 
 #### 🏛️ 4-Pillar Deliverable Audit Specification
 1. **Pillar 1: Citation & Claim Grounding (2-Pass Engine)**:
@@ -238,7 +245,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
    - Scans and flags banned AI lexicon (*crucial, paramount, testament, game-changer, revolutionary, landscape, beacon, delve, cutting-edge, furthermore*).
    - Eradicates weak nominalizations (*performed an analysis of* $\rightarrow$ *analyzed*).
    - Eliminates weasel attributions and empty claims (*it is important to note that, fundamentally, at its core*).
-   - Enforces **Academic Humanizer** Layer 1–2 checks: formulaic openers, significance hype (*paves the way for*, *sheds light on*), superficial `-ing` tails, consecutive connective chains, clause-stacked sentences ($> 45$ words), and sentence-length burstiness.
+   - Enforces **Academic Humanizer** Layer 1–2 checks: formulaic openers, significance hype (*paves the way for*, *sheds light on*), superficial `-ing` tails, consecutive connective chains, clause-stacked sentences ($> 45$ EN / $> 65$ TH words), and sentence-length burstiness (uses offline `OpenThai 2.0 LATTE WordSeg Lite` with `unit="long"` + `medical_terminology_dictionary.md` for Thai IRB/Grant prose).
 5. **Master Deliverable Ledger**:
    - Emits standalone `deliverable_audit_report.md` with weighted composite score (0–100%) and Grade (A, B, C, F).
    - Guides step-by-step collaborative review with Dr. Chayanat before committing any changes.
@@ -284,11 +291,12 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 
 ## §8. Dual-Level Memory & Progression Sync
 
-### 🔄 The Pre-Close Session Gate (ตรวจ 3 จุดก่อนปิดงานทุกครั้ง)
-ก่อนจบทุกเทิร์นการทำงาน หรือเมื่อกำลังจะปิด Phase ใด ๆ ใน `ROADMAP.md` กำหนดให้ Agent ตรวจสอบ 3 ข้อเสมอ:
+### 🔄 The Pre-Close Session Gate (ตรวจ 4 จุดก่อนปิดงานทุกครั้ง)
+ก่อนจบทุกเทิร์นการทำงาน หรือเมื่อกำลังจะปิด Phase ใด ๆ ใน `ROADMAP.md` กำหนดให้ Agent ตรวจสอบ 4 ข้อเสมอ:
 1. **SOT Delta Check**: หากมีการตกลงค่าตัวเลข, สถิติ, PICO หรือสเปกใหม่ในแชท $\rightarrow$ **เขียนทับลง `SOT.md` ทันที** (ห้ามทิ้งค้างไว้ในแชทเด็ดขาด)
 2. **ROADMAP Checklist Tick**: ติ๊ก `[x]` ใน `ROADMAP.md` พร้อมระบุวันที่สำเร็จ
 3. **Diary Append**: เขียนบันทึกสรุป 1 ย่อหน้าลงใน `project_diary.md` ของโครงการ และ sync สำเนาเข้า `knowledge/diary/YYYY-MM-DD.md`
+4. **HANDOFF.md Update (Multi-Day Projects)**: เมื่อปิด Phase ของโปรเจกต์วิจัยหรือเว็บแอปที่ทำต่อเนื่องหลายวัน ให้สร้าง/อัปเดต `HANDOFF.md` ($\le 150$ บรรทัด) ตามสเปก `curator-continuity` พร้อมบันทึก **Traps Ledger** (สิ่งที่ลองแล้วพลาด/ห้ามทำซ้ำ)
 
 ### ⚡ Immediate File Commit Protocol
 - ข้อตกลงใหม่ที่คุยกันในแชท (เช่น PICO ที่ปรับแก้, สูตรคำนวณ sample size, เกณฑ์ Inclusion/Exclusion, สถาปัตยกรรมโค้ด) ต้อง commit ลงไฟล์ `SOT.md` หรือ `PROJECT.md` ภายในรอบการตอบนั้นทันที
@@ -301,6 +309,8 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 
 ### Central: `knowledge/` Sync
 - **Daily log**: `knowledge/diary/` (files named `YYYY-MM-DD.md`) — phase milestones
+- **Hot Lessons (Auto-Read)**: [`knowledge/shared-context/lessons_learned.md`](file:///Users/CO/AI%20sandbox/knowledge/shared-context/lessons_learned.md) ($\le 120$ lines) — active winning patterns, traps, preferences & Tier 2 promotion queue
+- **Cold Memory & Wiki**: `knowledge/memory_store/research_memory.db` (searchable via LATTE Thai tokenization + temporal decay) & `knowledge/wiki/`
 - **Master index**: `knowledge/projects-summary.md` — cross-project status
 - **NotebookLM**: `NotebookLM_Bundle/[Project]_Master_Source.md` — auto-updated
 
@@ -347,6 +357,10 @@ All agents across all tiers adhere to the 3-layer token and context discipline:
 - **Preserve**: Medical terms, numbers ($N, p, OR, HR$), formulas, code blocks, exact errors, file links, and security alerts verbatim.
 - **Modes**: Support `/caveman lite|full|ultra|off`. Default to crisp, high-density bullet reporting.
 
+### 4. Dual-Python Runtime Standard (macOS Local Execution)
+- **Primary AI/NLP/OCR Runtime**: Use `/opt/homebrew/bin/python3` for ONNX/OpenThai workflows (`openthai_ocr.py`, `deliverable_auditor.py` with LATTE Thai tokenization, `research_memory_engine.py`, `reflect_diaries.py`). Note PEP 668 (`EXTERNALLY-MANAGED`): pass `--break-system-packages` only when explicitly installing wheels.
+- **Fallback Runtime**: `/usr/bin/python3` is stdlib-only fallback (no `onnxruntime`); scripts that depend on ONNX/LATTE must degrade gracefully if invoked under `/usr/bin/python3`.
+
 ---
 
 <!-- antislop:start -->
@@ -364,5 +378,6 @@ For UI, copy, accessibility, mobile layout, or code comments work, read `antislo
 **Operational Policy**:
 - **Usage Mode**: Configured globally as `during` via `~/.config/antislop/settings.json`. Filter slop continuously as artifacts, copy, and code are generated.
 - **Audit Mode**: Run `/antislop audit` (or mode `after`) to produce an explicit actionable findings ledger for pre-existing work.
+- **Smart Redesign Principle**: If an existing screen or layout already works well, refine only the specific slop spots rather than rebuilding the interface from scratch.
 <!-- antislop:end -->
 

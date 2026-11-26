@@ -45,7 +45,7 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
   ├── 07 Statistical Analyst         (Biostatistics, EPV >= 10 proofs, statsmodels, ML)
   ├── 08 Frontend Engineer           (Mobile-responsive UI, WCAG AA a11y, touch >= 44px)
   ├── 09 Backend Cloud Engineer      (Firebase Firestore, Auth, Data Connect SQL)
-  ├── 10 Document Processor          (OpenThai 2.0 Offline CPU OCR, surgical OpNote parsing, CRF tabulation)
+  ├── 10 Document Processor          (OpenThai 2.1 v2.1.4 Offline CPU OCR, surgical OpNote parsing, CRF tabulation)
   ├── 15 Slide Designer              (Ophthalmology BCSC 300 DPI PPTX + Open-Slide React)
   └── 20 Diagram Architect           (Editorial SVG diagrams, PRISMA 2020, flowcharts)
 
@@ -63,31 +63,32 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
 
 1. **Step 0: Context Budget Check:** Recommends `/compact` when turn depth exceeds 15 steps.
 2. **Step 1: Short Chat Prompts:** High-level prompts without repetitive context re-explanation.
-3. **Step 2: Auto Pre-Read:** Nid and assigned subagents automatically read the 6 Pillars before starting.
+3. **Step 2: Auto Pre-Read:** Nid and assigned subagents automatically read the 6 Pillars + Hot Lessons (`lessons_learned.md` ≤120 lines, checking 7-day distillation) before starting.
 4. **Step 3: Locked-Scope Execution:** Agents operate strictly within their boundaries and assigned recipes.
-5. **Step 4: Pre-Close Sync:** Checks 3 mandatory points: `SOT Delta` $\rightarrow$ `ROADMAP Tick` $\rightarrow$ `Diary Append`.
+5. **Step 4: Pre-Close Sync:** Checks 4 mandatory points: `SOT Delta` $\rightarrow$ `ROADMAP Tick` $\rightarrow$ `Diary Append` $\rightarrow$ `HANDOFF.md` (multi-day projects).
 6. **Step 5: Immediate File Commit:** Any agreed decision is written to disk immediately.
 7. **Step 6: Clean Context Handoff:** Clean session close enabling 100% context resumption across AI models.
 
 ---
 
-## ⚡ 8 Pre-Packaged Recipes
+## ⚡ 9 Pre-Packaged Recipes
 
 1. **`autonomous-paper-drafting-recipe` (v3.0 End-to-End 8-Stage Pipeline):**
    - **Phase -1 (Ideation, Novelty & MDE Gate):** ClinicalTrials.gov scan, `check_novelty.py` (<70% overlap or 3 Pivot Angles), Popperian falsifiability (`hypothesis-generation` + `check-falsifiability`), and Reverse Power / Minimum Detectable Effect (MDE) from hospital case volume ($N_{\text{available}}$ vs $\text{EPV} \ge 10$).
    - **Phase 0–1 (PICO, Co-Citation Lineage & Thematic Review):** `citation-graph-visualizer`, `asreview-screening`, 4 Core Themes, and Sadikan 6D Matrix.
    - **Phase 2 (EQUATOR Protocol, Causal DAG & Dual-Track IRB/Grant):** Explicit Confounder/Mediator/Collider DAG (`diagram-design`) + `AF_01–07` & 30-pt Grant `F-02`.
-   - **Phase 2.5 (PDPA-Safe Offline OCR Data Harvest & STROBE Flow):** `openthai_ocr.py` (4 MB CPU) OpNote extraction, missingness/outlier QC, and automated STROBE/CONSORT SVG flowchart.
+   - **Phase 2.5 (PDPA-Safe Offline OCR Data Harvest & STROBE Flow):** `openthai_ocr.py` (OpenThai 2.1 v2.1.4, ~6.6 MB CPU) OpNote extraction, missingness/outlier QC, and automated STROBE/CONSORT SVG flowchart.
    - **Phase 3 (Ophthalmic Biostatistics & Sensitivity Suite):** Mandatory Bilateral Eye Correlation modeling (**GEE / Linear Mixed-Effects LMM**), ANCOVA/Fine-Gray sensitivity suite, and `reproducibility-checklist`.
    - **Phase 4–5 (Drafting, 6-Layer Humanizer & Adversarial Mock Review):** 3-Para Funnel Intro, 6-Step Discussion, 6-Layer `academic-humanizer`, Reviewer 1 & 2 simulation (`scholar-evaluation`), and 4-Pillar `deliverable_auditor.py`.
    - **Phase 6 (Empirical Point-by-Point Rebuttal Engine):** Courteous appreciation + new ANCOVA/sensitivity statistical proof + verbatim manuscript diff ledger.
 2. **`thai-clinical-irb-grant-recipe`:** Dual-track hospital IRB submission (AF series) and 30-pt research grant package (A/F series).
 3. **`webapp-pwa-development-recipe`:** Clean WebApp & PWA engineering with Firebase backend, WCAG AA compliance, and mobile touch hygiene.
 4. **`presentation-slide-deck-recipe`:** Track A (Ophthalmology BCSC 16:9 + 300 DPI Figures) or Track B (Open-Slide React).
-5. **`opnote-data-curation-recipe`:** PDPA-safe local offline OCR (`OpenThai 2.0 OCR Text`, 4 MB CPU, 0.39 s/page) + VLM fallback for operative note PDF extraction to CRF and variable dictionary.
+5. **`opnote-data-curation-recipe`:** PDPA-safe local offline OCR (`OpenThai 2.1 OCR Text`, v2.1.4, ~6.6 MB CPU, 0.39 s/page) + VLM fallback for operative note PDF extraction to CRF and variable dictionary.
 6. **`biomedical-deep-research-recipe`:** Clinical trial tracking, competitive landscape, and 12-month calendar.
 7. **`karpathy-paper-lab-recipe`:** Deep paper synthesis into core mental models, toy math, and 5-question active recall quizzes.
 8. **`draft-discussion-recipe`:** 6-step deep mechanistic discussion architecture (Principal Finding $\rightarrow$ Biological Pathway $\rightarrow$ Literature Dialogue $\rightarrow$ Clinical Implication $\rightarrow$ Health Significance $\rightarrow$ Limitations & Horizons).
+9. **`continuous-reflection-recipe`:** Hybrid On-demand (`"นิด ถอดบทเรียน"` / `/reflect`) + 7-day Weekly Distillation across Hot `lessons_learned.md` ($\le 120$ lines) and Cold `research_memory.db` (w/ LATTE Thai search) + `knowledge/wiki/` under a 2-Tier HITL Gate.
 
 ---
 
