@@ -45,13 +45,20 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
   ├── 07 Statistical Analyst         (Biostatistics, EPV >= 10 proofs, statsmodels, ML)
   ├── 08 Frontend Engineer           (Mobile-responsive UI, WCAG AA a11y, touch >= 44px)
   ├── 09 Backend Cloud Engineer      (Firebase Firestore, Auth, Data Connect SQL)
-  ├── 10 Document Processor          (OpenThai 2.1 v2.1.4 Offline CPU OCR, surgical OpNote parsing, CRF tabulation)
+  ├── 10 Document Processor          (OpenThai 2.2 v2.2.1 Offline CPU OCR, surgical OpNote parsing, CRF tabulation)
   ├── 15 Slide Designer              (Ophthalmology BCSC 300 DPI PPTX + Open-Slide React)
   └── 20 Diagram Architect           (Editorial SVG diagrams, PRISMA 2020, flowcharts)
 
 [ Tier 3: Quality Gate ]
   └── 11 Literature Specialist       (1:1 forward/reverse citation audit, zero fabrication)
 ```
+
+---
+
+## 🐝 7-Primitive & `/swarm` Routing (`AGENTS.md §4`)
+- **Rule of Thumb**: Repeated steps = `run_workflow` · Disjoint multi-file/audit lanes = `/swarm` · One hard bug = `/boost` · Multi-day project = `/teamwork` · Sequential research phases (`Phase -1 → 4`) = **Orchestrator** (Neon Planner + Hydrogen Executor).
+- **`/swarm` Guardrails**: Mandatory **`OWNS` / `MUST NOT TOUCH` / `DONE MEANS`** public briefs, `workspace: "share"` for concurrent edits, and a **Cross-Model Adversarial `@verifier`** (Carbon) running `citation_engine.py` / `deliverable_auditor.py` without deleting assertions.
+- **Clinical & Webapp Prompt Pack**: Pre-configured `/swarm` templates in `AGENTS.md §4.3` (4-Reviewer Manuscript Audit, Multi-Chapter Handbook, and Webapp Security/A11y/Mobile Audit).
 
 ---
 
@@ -77,14 +84,14 @@ Every sub-project governed by Nid adheres strictly to the **6-Pillar Architectur
    - **Phase -1 (Ideation, Novelty & MDE Gate):** ClinicalTrials.gov scan, `check_novelty.py` (<70% overlap or 3 Pivot Angles), Popperian falsifiability (`hypothesis-generation` + `check-falsifiability`), and Reverse Power / Minimum Detectable Effect (MDE) from hospital case volume ($N_{\text{available}}$ vs $\text{EPV} \ge 10$).
    - **Phase 0–1 (PICO, Co-Citation Lineage & Thematic Review):** `citation-graph-visualizer`, `asreview-screening`, 4 Core Themes, and Sadikan 6D Matrix.
    - **Phase 2 (EQUATOR Protocol, Causal DAG & Dual-Track IRB/Grant):** Explicit Confounder/Mediator/Collider DAG (`diagram-design`) + `AF_01–07` & 30-pt Grant `F-02`.
-   - **Phase 2.5 (PDPA-Safe Offline OCR Data Harvest & STROBE Flow):** `openthai_ocr.py` (OpenThai 2.1 v2.1.4, ~6.6 MB CPU) OpNote extraction, missingness/outlier QC, and automated STROBE/CONSORT SVG flowchart.
+   - **Phase 2.5 (PDPA-Safe Offline OCR Data Harvest & STROBE Flow):** `openthai_ocr.py` (OpenThai 2.2 v2.2.1, ~8 MB CPU) OpNote extraction, missingness/outlier QC, and automated STROBE/CONSORT SVG flowchart.
    - **Phase 3 (Ophthalmic Biostatistics & Sensitivity Suite):** Mandatory Bilateral Eye Correlation modeling (**GEE / Linear Mixed-Effects LMM**), ANCOVA/Fine-Gray sensitivity suite, and `reproducibility-checklist`.
    - **Phase 4–5 (Drafting, 6-Layer Humanizer & Adversarial Mock Review):** 3-Para Funnel Intro, 6-Step Discussion, 6-Layer `academic-humanizer`, Reviewer 1 & 2 simulation (`scholar-evaluation`), and 4-Pillar `deliverable_auditor.py`.
    - **Phase 6 (Empirical Point-by-Point Rebuttal Engine):** Courteous appreciation + new ANCOVA/sensitivity statistical proof + verbatim manuscript diff ledger.
 2. **`thai-clinical-irb-grant-recipe`:** Dual-track hospital IRB submission (AF series) and 30-pt research grant package (A/F series).
 3. **`webapp-pwa-development-recipe`:** Clean WebApp & PWA engineering with Firebase backend, WCAG AA compliance, and mobile touch hygiene.
 4. **`presentation-slide-deck-recipe`:** Track A (Ophthalmology BCSC 16:9 + 300 DPI Figures) or Track B (Open-Slide React).
-5. **`opnote-data-curation-recipe`:** PDPA-safe local offline OCR (`OpenThai 2.1 OCR Text`, v2.1.4, ~6.6 MB CPU, 0.39 s/page) + VLM fallback for operative note PDF extraction to CRF and variable dictionary.
+5. **`opnote-data-curation-recipe`:** PDPA-safe local offline OCR (`OpenThai 2.2 OCR Text`, v2.2.1, ~8 MB CPU, 0.39 s/page) + VLM fallback for operative note PDF extraction to CRF and variable dictionary.
 6. **`biomedical-deep-research-recipe`:** Clinical trial tracking, competitive landscape, and 12-month calendar.
 7. **`karpathy-paper-lab-recipe`:** Deep paper synthesis into core mental models, toy math, and 5-question active recall quizzes.
 8. **`draft-discussion-recipe`:** 6-step deep mechanistic discussion architecture (Principal Finding $\rightarrow$ Biological Pathway $\rightarrow$ Literature Dialogue $\rightarrow$ Clinical Implication $\rightarrow$ Health Significance $\rightarrow$ Limitations & Horizons).

@@ -2,6 +2,10 @@
 
 All notable changes to **Nid (นิด / @nid) Orchestrator** will be documented in this file.
 
+## [1.4.0] - 2026-11-29
+- feat: upgrade OpenThai 2.2.1 OCR (judge9 + optional dewarp), add statistical-power skill, and integrate 7-Primitive & /swarm protocol
+
+
 ## [1.3.0] - 2026-11-26
 - feat: upgrade OpenThai 2.1 OCR, integrate LATTE WordSeg Lite, add Continuous Reflection Engine (Recipe #9), and promote P1-P3
 

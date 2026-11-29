@@ -85,10 +85,10 @@ projects/[Category]/[Project_Name]/
 | `04` | [Medical Knowledge Lead](file:///Users/CO/AI%20sandbox/.agents/rules/agents/04-medical-knowledge-lead.md) | `projects/Text/`, Presentations | `karpathy-paper-lab`, `papermorph`, `bang-motion`, `extract-wisdom`, `atomic-knowledge-curator`, `antislop-copywriting`, `create-quiz`, `notebooklm`, `clinical-academic-editor` |
 | `05` | [Study Designer & IRB Writer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/05-study-designer.md) | Research Design & Proposals | `thai-hospital-irb-grant-builder` *(Track 1 IRB AF Series + Track 2 Grant A/F Series)*, `academic-humanizer` *(Layer 6 Proposal Mode)*, `autonomous-research`, `biomedical-deep-research`, `check-falsifiability`, `analyze-claims`, `ophthalmology-prospective-study-design`, `pillar-tools`, `docx` |
 | `06` | [Academic Editor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/06-academic-editor.md) | Manuscript & Document Editing | `clinical-academic-editor` *(incl. Discussion 6-step + AMA nomenclature + citation audit)*, `academic-humanizer` *(6-Layer Humanizer + Voice Calibration)*, `kami`, `autonomous-research`, `find-logical-fallacies`, `analyze-claims`, `antislop-copywriting`, `academic-latex-compiler`, `document-visual-qa` |
-| `07` | [Statistical Analyst](file:///Users/CO/AI%20sandbox/.agents/rules/agents/07-statistical-analyst.md) | Biostatistics & Modeling | `karpathy-autoresearch`, `statsmodels` *(incl. Bilateral Eye GEE/LMM & ANCOVA Sensitivity)*, `reproducibility-checklist`, `ml-best-practices`, `notebook-guidance`, `xlsx`, `data-visualization-biomedical` |
+| `07` | [Statistical Analyst](file:///Users/CO/AI%20sandbox/.agents/rules/agents/07-statistical-analyst.md) | Biostatistics & Modeling | `karpathy-autoresearch`, `statsmodels` *(incl. Bilateral Eye GEE/LMM & ANCOVA Sensitivity)*, `statistical-power`, `reproducibility-checklist`, `ml-best-practices`, `notebook-guidance`, `xlsx`, `data-visualization-biomedical` |
 | `08` | [Frontend Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/08-frontend-engineer.md) | Frontend UI & PWA | `opendesigner`, `opendesigner-review`, `opendesigner-export`, `a11y-debugging`, `debug-optimize-lcp`, `modern-web-guidance`, `antislop-ui`, `antislop-layoutmobile`, `antislop-human` |
 | `09` | [Backend Cloud Engineer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/09-backend-cloud-engineer.md) | Cloud Services & APIs | `firebase-firestore`, `firebase-auth-basics`, `firebase-data-connect` |
-| `10` | [Document Processor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/10-document-processor.md) | PDF/OpNotes/OCR & CRF Extraction | `pdf` (`openthai_ocr.py` ~6.6 MB OpenThai 2.1 v2.1.4 offline Thai/EN CPU OCR — PDPA-safe primary), `docx`, `xlsx`, `kami`, OXR fallback — *primary agent for surgical OpNote parsing, CRF tabulation & editorial document delivery; called every research session* |
+| `10` | [Document Processor](file:///Users/CO/AI%20sandbox/.agents/rules/agents/10-document-processor.md) | PDF/OpNotes/OCR & CRF Extraction | `pdf` (`openthai_ocr.py` ~8 MB OpenThai 2.2 v2.2.1 offline Thai/EN CPU OCR — PDPA-safe primary), `docx`, `xlsx`, `kami`, OXR fallback — *primary agent for surgical OpNote parsing, CRF tabulation & editorial document delivery; called every research session* |
 | `15` | [Slide Designer](file:///Users/CO/AI%20sandbox/.agents/rules/agents/15-presentation-slide-designer.md) | Slide Deck Generation | `ophthalmology-slide-creator`, `ophthalmology-slide-auditor`, `open-slide-authoring`, `kami`, `bang-motion`, `hyperframes`, `papermorph`, `pptx`, `management-talk`, `diagram-design` |
 | `20` | [Diagram Architect](file:///Users/CO/AI%20sandbox/.agents/rules/agents/20-diagram-architect.md) | Editorial Diagrams, HTML/SVG & Flowcharts | `anatomy`, `stack-diagram`, `bang-motion`, `kami`, `hyperframes`, `diagram-design`, `data-visualization-biomedical`, PRISMA 2020 |
 
@@ -99,9 +99,44 @@ projects/[Category]/[Project_Name]/
 
 ---
 
-## §4. Subagent Invocation & Dispatch Specification
+## §4. Multi-Agent Orchestration, `/swarm` & Subagent Dispatch Specification
 
-When delegating complex or isolated sub-tasks to native Antigravity subagents via `invoke_subagent` or `define_subagent`:
+### 4.1 Antigravity 7-Primitive Routing Matrix
+Choose the orchestration primitive from left to right (*"Same thing on repeat = workflow. Many files = `/swarm`. One bug = `/boost`. Many days = `/teamwork`. Everything else = Orchestrator."*):
+
+| Task Shape in Workspace | Best Primitive | Rationale & Hard Guardrail |
+| :--- | :--- | :--- |
+| **Sequential dependent phases** (`Phase -1 → 4` locking `SOT.md`) | **Orchestrator** *(Neon Planner + Hydrogen Executor)* | Never force sequential phases into parallel `/swarm` (`-39%` to `-70%` accuracy loss) |
+| **Same steps repeated across many files** (batch `openthai_ocr.py` on OpNotes, bulk PDF scan) | **`run_workflow`** (`parallel()` / `pipeline()`) | Deterministic Python fan-out with typed JSON output, zero board chatter, lowest quota |
+| **Broad task splitting cleanly into disjoint lanes or multi-angle audits** | **Recommend `/swarm`** | **Strict Guardrail**: NEVER call the `swarm` tool unprompted unless the user invoked `/swarm` or an active swarm exists |
+| **One hard bug, statistical proof, or race condition** | **Recommend `/boost`** | Deep iterative implement–challenge–fix loop on one hard problem |
+| **Multi-day / multi-milestone project** | **Recommend `/teamwork`** + `HANDOFF.md` | Fresh successor per milestone with Sentinel + Critic/Auditor gates |
+| **Single focused side task** (web lookup, browser UI, isolated parse) | **`invoke_subagent`** | Clean isolated context; parent reviews single concise reply |
+
+### 4.2 Production `/swarm` Protocol (Active `/swarm` Sessions Only)
+1. **Board Setup**: Load `swarm_pane` skill first (only inside an active `/swarm` session) and set `title`.
+2. **Mandatory 3-Part Public Briefs**: Every worker brief MUST declare:
+   - **`OWNS`**: Exact disjoint file paths or folders (never overlap; overlapping edits drop success `≈ -30%`).
+   - **`MUST NOT TOUCH`**: Protected files (e.g., `SOT.md`, peer chapters, test assertions).
+   - **`DONE MEANS`**: Exact deterministic proof command (`citation_engine.py`, `deliverable_auditor.py`, tests) + repo-relative paths and 1-based line numbers. Pass `workspace: "share"` when multiple workers edit/build concurrently, and land changes before `kill`.
+3. **Cross-Model Adversarial `@verifier` (1 per 2–4 workers)**: Run workers on **Gemini 4 Hydrogen** (or conversation default) and pin `@verifier` to a **different model** (**Gemini 4 Carbon** where available). `@verifier` never edits source files, reruns deterministic proofs without deleting assertions, and serves as the exit gate.
+
+### 4.3 Ready-to-Use Clinical & Webapp `/swarm` Prompt Pack
+1. **Phase 5 Pre-Submission 4-Reviewer Audit (Read-Only)**:
+   ```text
+   /swarm Review <target_doc.md> with four read-only reviewers: @biostat-auditor (check N, EPV >= 10, p-values, SOT.md), @citation-grounder (run citation_engine.py audit-2pass), @clinical-reviewer (methodology & ophthalmology terms), @humanizer-auditor (check 6-Layer tells & Thai-EN spacing). Each posts repo-relative paths and 1-based line numbers. Pin @verifier to a different model (Carbon) to run deliverable_auditor.py and cross-check every reported line before @coordinator ranks fixes.
+   ```
+2. **Multi-Chapter Resident Handbook / Exam Bank (`self tutor`, `optics`)**:
+   ```text
+   /swarm Draft/audit chapters in parallel: @ch1 OWNS ch01.md, @ch2 OWNS ch02.md (MUST NOT TOUCH SOT.md or peer chapters). DONE MEANS alignment with BCSC/RCOPT and zero hype words. Pin @verifier to a different model (Carbon) to cross-check facts against SOT.md and run deliverable_auditor.py.
+   ```
+3. **Webapp / PWA Audit-Then-Fix (`Webapp`, `opengym`, `iol-validator`)**:
+   ```text
+   /swarm Audit this app with four read-only reviewers: @security-firestore, @a11y-wcag, @mobile-layout, @perf-auditor, each reporting repo-relative paths and 1-based line numbers. Then @fixer patches only confirmed issues without deleting assertions or breaking existing layout (Smart Redesign), and @verifier on a different model (Carbon) reruns tests and contrast-check.py.
+   ```
+
+### 4.4 Single Subagent Dispatch (`invoke_subagent` / `define_subagent`)
+When delegating isolated side tasks to native Antigravity subagents via `invoke_subagent` or `define_subagent`:
 
 1. **Role Alignment**: Always assign one of the Persona Roles (e.g. `Role: "Biostatistician & Data Analyst"`, `Role: "Clinical Study Designer"`).
 2. **Standardized Subagent Dispatch Template**:
@@ -146,17 +181,17 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 **Trigger**: *"นิด รันสูตรเขียนเปเปอร์วิจัย / ร่างบทความวิชาการ สำหรับ [ชื่อโครงการ]"*
 **Reference Spec**: [`projects/Research/Global_Knowledge/research-workflow-spec.md`](file:///Users/CO/AI%20sandbox/projects/Research/Global_Knowledge/research-workflow-spec.md)
 **Flow**: 
-1. **Phase -1: Topic Ideation, Novelty & Feasibility Gate (`02` + `05` + `07`)**: สแกน ClinicalTrials.gov (`clinical-trials-database`), ตรวจความซ้ำซ้อนด้วย `clinical-idea-novelty` (`check_novelty.py` — หากซ้ำ $>70\%$ เสนอ 3 Pivot Angles), ตรวจ Falsifiability (`hypothesis-generation` + `check-falsifiability`), และคำนวณย้อนกลับหา **Minimum Detectable Effect (MDE)** จากจำนวนเคสจริงใน รพ. ($N_{\text{available}}$ vs $\text{EPV} \ge 10$)
-2. **Phase 0: Brief & Scaffolding (`02` + `05`)**: บันทึก `brief.json` (Target venue, word budget, citation style), ล็อก PICO + MDE ใน `SOT.md` และสร้าง 6 Pillars
+1. **Phase -1: Topic Ideation, Novelty & Feasibility Gate (`02` + `05` + `07`)**: สแกน ClinicalTrials.gov (`clinical-trials-database`), ตรวจความซ้ำซ้อนด้วย `clinical-idea-novelty` (`check_novelty.py` — หากซ้ำ $>70\%$ เสนอ 3 Pivot Angles), ตรวจ Falsifiability (`hypothesis-generation` + `check-falsifiability`), และคำนวณย้อนกลับหา **Minimum Detectable Effect (MDE)** จากจำนวนเคสจริงใน รพ. ($N_{\text{available}}$ vs $\text{EPV} \ge 10$) (`statistical-power`) พร้อมตาราง **Study Risk & Contingency Matrix** (แผนสำรองกรณีเคสไม่ถึงเป้าหรือ LTFU เกินเกณฑ์)
+2. **Phase 0: Brief & Scaffolding (`02` + `05`)**: บันทึก `brief.json` (Target venue, word budget, citation style; พร้อม **Author-Guide-to-Rule** — หากมี PDF *Instructions for Authors* ของวารสารเป้าหมาย ให้สกัดข้อกำหนดคำ/ตาราง/อ้างอิงล็อกลง `brief.json` อัตโนมัติ), ล็อก PICO + MDE ใน `SOT.md` และสร้าง 6 Pillars
 3. **Phase 1: Thematic Literature Review & Co-Citation Lineage (`11` + `02`)**: สร้างกราฟต้นตอวรรณกรรม (`citation-graph-visualizer` + `asreview-screening`), รัน 4 Core Themes (Burden $\rightarrow$ Mechanism $\rightarrow$ Standard of Care $\rightarrow$ Conflicting Trials & Gap), สกัดลง Sadikan 6D Extraction Table และสแกน PDF Library ผ่าน `citation_engine.py scan-library`
 4. **Phase 2: Methods, Causal DAG & Dual-Track IRB/Grant (`05` + `07` + `20`)**: วาด **Causal DAG** (`diagram-design` แยก Confounder / Mediator / Collider ก่อนล็อกตัวแปร CRF), วางโครงสร้าง EQUATOR (STROBE/CONSORT/STARD/SPIRIT), พิสูจน์ Sample Size ($\text{EPV} \ge 10$), และร่างชุด IRB (`AF_01–07`) + ทุน รพ. 30 คะแนน (`F-02`)
-5. **Phase 2.5: PDPA-Safe Data Harvesting, Cleaning & STROBE Flow (`10` + `07` + `20`)**: สกัดข้อมูล OpNote แบบออฟไลน์ด้วย `openthai_ocr.py` (OpenThai 2.1 v2.1.4, ~6.6 MB CPU) ลง eCRF (`xlsx`), ตรวจ Outliers/Missingness (MCAR vs MAR), และสร้างแผนภาพคัดกรองผู้ป่วย STROBE/CONSORT SVG (`diagram-design`)
+5. **Phase 2.5: PDPA-Safe Data Harvesting, Cleaning & STROBE Flow (`10` + `07` + `20`)**: สกัดข้อมูล OpNote แบบออฟไลน์ด้วย `openthai_ocr.py` (OpenThai 2.2 v2.2.1, ~8 MB CPU) ลง eCRF (`xlsx`), ตรวจ Outliers/Missingness (MCAR vs MAR), และสร้างแผนภาพคัดกรองผู้ป่วย STROBE/CONSORT SVG (`diagram-design`)
 6. **Phase 3: Pure Objective Results, Bilateral GEE/LMM & Sensitivity Suite (`07` + `10`)**: จัดทำ Demographic Table 1, Endpoints Table 2, Figures และ Safety Table 3 (ห้ามมี Discussion ปน 100%), บังคับใช้ **GEE / Linear Mixed-Effects (LMM)** กรณีเก็บข้อมูล 2 ตาในคนเดียวกัน, รัน Sensitivity Suite (ANCOVA ปรับค่า Baseline, Fine-Gray Competing Risks) และล็อก `reproducibility-checklist`
 7. **Phase 4: Manuscript Section Drafting (`06` + `11`)**:
    - **Introduction**: 3-Paragraph Funnel (Clinical Burden $\rightarrow$ Knowledge Gap $\rightarrow$ Specific Aims & Hypothesis)
    - **Discussion**: 6-Step Deep Mechanistic Architecture (Principal Finding $\rightarrow$ Biological Pathway $\rightarrow$ Literature Dialogue $\rightarrow$ Clinical Implications $\rightarrow$ Broader Health Significance $\rightarrow$ Limitations & Future Horizons)
 8. **Continuous Citation Engine Hooks (`06` + `11`)**: รัน `citation_engine.py` (resequence $\rightarrow$ audit $\rightarrow$ verify) ในทุก section drafting pass การันตี 100% 1:1 forward/reverse mapping และ zero-orphan
-9. **Phase 5: 6-Layer Humanizer, Adversarial Mock Peer-Review & Unified `/audit` (`06` + `02` + `11`)**: เกลาสำนวนด้วย 6-Layer `academic-humanizer` (เทียบ Reference Paper ของคุณหมอ), จำลอง **Reviewer 1 (Biostatistician) & Reviewer 2 (Clinician)** (`scholar-evaluation` + `find-logical-fallacies`), รัน `deliverable_auditor.py` ครบ 4 เสาหลัก และ sync `SOT.md` + `ROADMAP.md` (ห้าม export Word `.docx` เว้นแต่คุณหมอจะสั่งเท่านั้น)
+9. **Phase 5: 6-Layer Humanizer, Adversarial Mock Peer-Review & Unified `/audit` (`06` + `02` + `11`)**: เกลาสำนวนด้วย 6-Layer `academic-humanizer` (เทียบ Reference Paper ของคุณหมอ), จำลอง **Reviewer 1 (Biostatistician) & Reviewer 2 (Clinician)** (`scholar-evaluation` + `find-logical-fallacies`), รัน `deliverable_auditor.py` ครบ 4 เสาหลัก และ sync `SOT.md` + `ROADMAP.md` (ห้าม export Word `.docx` เว้นแต่คุณหมอจะสั่งเท่านั้น; สำหรับฉบับเตรียมส่งจริง แนะนำให้รัน `/swarm` ตามแม่แบบ §4.3 ข้อ 1 เพื่อใช้ 4 Read-Only Reviewers + Cross-Model Carbon `@verifier` ตรวจทานขนาน)
 10. **Phase 6: Post-Submission Point-by-Point Rebuttal Engine (`06` + `07` + `02`)**: ตอบ Reviewer ด้วยความสุภาพ + รันสถิติ Sensitivity/ANCOVA พิสูจน์เพิ่มจริง + แสดงตาราง Diff คำต่อคำพร้อมเลขหน้า/บรรทัด
 
 ### 🧪 2. `thai-clinical-irb-grant-recipe` *(Upgraded)*
@@ -193,7 +228,7 @@ When delegating complex or isolated sub-tasks to native Antigravity subagents vi
 
 ### 📑 5. `opnote-data-curation-recipe`
 **Trigger**: *"นิด รันสูตรคัดแยก OpNote สำหรับ [ชื่อโครงการ]"*
-**Flow**: PDPA-Safe Local Offline OCR via `openthai_ocr.py` (`OpenThai 2.1 OCR Text`, v2.1.4, ~6.6 MB CPU) + VLM/OXR Fallback (`10`) $\rightarrow$ Operative Parameter Extraction $\rightarrow$ CRF Design $\rightarrow$ Variable Dictionary $\rightarrow$ Reproducible Script (`07`) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
+**Flow**: PDPA-Safe Local Offline OCR via `openthai_ocr.py` (`OpenThai 2.2 OCR Text`, v2.2.1, ~8 MB CPU) + VLM/OXR Fallback (`10`) $\rightarrow$ Operative Parameter Extraction $\rightarrow$ CRF Design $\rightarrow$ Variable Dictionary $\rightarrow$ Reproducible Script (`07`) $\rightarrow$ Sync `SOT.md` + `ROADMAP.md`
 
 ### 🧬 6. `biomedical-deep-research-recipe`
 **Trigger**: *"นิด รันสูตรวิจัยชีวการแพทย์เชิงลึก / สแกน clinical trial / ทำ trial tracker / competitive landscape สำหรับ [ชื่อโรค/ยา]"*
@@ -358,8 +393,9 @@ All agents across all tiers adhere to the 3-layer token and context discipline:
 - **Modes**: Support `/caveman lite|full|ultra|off`. Default to crisp, high-density bullet reporting.
 
 ### 4. Dual-Python Runtime Standard (macOS Local Execution)
-- **Primary AI/NLP/OCR Runtime**: Use `/opt/homebrew/bin/python3` for ONNX/OpenThai workflows (`openthai_ocr.py`, `deliverable_auditor.py` with LATTE Thai tokenization, `research_memory_engine.py`, `reflect_diaries.py`). Note PEP 668 (`EXTERNALLY-MANAGED`): pass `--break-system-packages` only when explicitly installing wheels.
-- **Fallback Runtime**: `/usr/bin/python3` is stdlib-only fallback (no `onnxruntime`); scripts that depend on ONNX/LATTE must degrade gracefully if invoked under `/usr/bin/python3`.
+- **Primary AI/NLP/OCR Runtime**: Use `/opt/homebrew/bin/python3.14` (fallback `/opt/homebrew/bin/python3`) for ONNX/OpenThai workflows (`openthai_ocr.py`, `deliverable_auditor.py` with LATTE Thai tokenization, `research_memory_engine.py`, `reflect_diaries.py`). Note PEP 668 (`EXTERNALLY-MANAGED`): pass `--break-system-packages` only when explicitly installing wheels.
+- **Biostatistics & Power Runtime**: Use `projects/Research/.venv/bin/python` for `statistical-power` (`scripts/power.py`, `scripts/simulate_power.py`) and biostatistical modeling (`scipy`, `statsmodels`, `pandas`, `matplotlib`).
+- **Fallback Runtime**: `/usr/bin/python3` is stdlib-only fallback (no `onnxruntime` / `statsmodels`); scripts that depend on ONNX/LATTE auto-reexec into Homebrew Python when available or degrade gracefully.
 
 ---
 
